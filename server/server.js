@@ -1,13 +1,17 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import { ENV } from './config/env.js';
+import { requestLogger , logger } from './middleware/logger.js';
 
 const app = express();
-const port = 3000;
+
 
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+app.use(requestLogger);
+
 
 app.get('/health' ,(req , res)=>{
     res.json({
@@ -19,6 +23,6 @@ app.get('/',(req ,res)=>{
     res.send("hello");
 })
 
-app.listen(port ,()=>{
-    console.log(`app is running on port ${port}`);
+app.listen(ENV.PORT ,()=>{
+    console.log(`app is running on port ${ENV.PORT}`);
 })
