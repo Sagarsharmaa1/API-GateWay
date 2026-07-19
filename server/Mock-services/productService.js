@@ -13,6 +13,12 @@ app.get('/' , (req , res)=>{
     res.json(products)
 })
 
+app.get('/health' ,(req , res)=>{
+    res.json({
+        status:'ok'
+    });
+});
+
 app.get('/:id' ,(req , res)=>{
     const id = Number(req.params.id);
 
