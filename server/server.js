@@ -3,6 +3,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { ENV } from './config/env.js';
 import { requestLogger , logger } from './middleware/logger.js';
+import authRoutes from './routes/authRoutes.js';
+ 
 
 const app = express();
 
@@ -18,6 +20,8 @@ app.get('/health' ,(req , res)=>{
         status:'ok'
     });
 });
+
+app.use('/auth', authRoutes);
 
 app.get('/',(req ,res)=>{
     res.send("hello");
