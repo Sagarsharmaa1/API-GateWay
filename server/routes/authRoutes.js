@@ -1,6 +1,7 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import { ENV } from '../config/env.js';
+import { loginLimiter } from '../middleware/rateLimiter.js';
 
 const router = express.Router();
 
@@ -12,7 +13,7 @@ const users = [{
     password:'123pass'
 }];
 
-router.post('/login' ,(req , res)=>{
+router.post('/login' ,loginLimiter ,(req , res)=>{
     const{username , password} = req.body;
 
     const user = users.find((u) => u.username === username && u.password === password);
